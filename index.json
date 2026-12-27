@@ -1,0 +1,76 @@
+{
+  "plugins": [
+    {
+      "binaries": {
+        "linux/amd64": {
+          "checksum": "7715d5a4fe58d7c175cdc0dbe766f7404eb8c12ab107fb6016ae9b94cebe3a8d",
+          "url": "https://github.com/gamingeek999/silo-plugin-metadata-theporndb/releases/download/v0.1.0/silo-plugin-metadata-theporndb-linux-amd64"
+        },
+        "linux/arm64": {
+          "checksum": "437e17dad2b9b6bcc4de0e80fa5dc73d52c11cd0f3e1c8e92b68720be06e15a2",
+          "url": "https://github.com/gamingeek999/silo-plugin-metadata-theporndb/releases/download/v0.1.0/silo-plugin-metadata-theporndb-linux-arm64"
+        }
+      },
+      "manifest": {
+        "capabilities": [
+          {
+            "description": "Title, description, date, studio, performers, tags and artwork for studio scenes from ThePornDB. Needs a free API key.",
+            "display_name": "ThePornDB Metadata",
+            "id": "theporndb",
+            "metadata": {
+              "default_enabled": false,
+              "default_priority": {
+                "movie": 1
+              }
+            },
+            "type": "metadata_provider.v1"
+          }
+        ],
+        "global_config_schema": [
+          {
+            "admin_form": {
+              "fields": [
+                {
+                  "control": "ADMIN_FORM_CONTROL_PASSWORD",
+                  "key": "api_key",
+                  "label": "API key",
+                  "required": true,
+                  "secret": true
+                }
+              ]
+            },
+            "description": "Create an API key on theporndb.net, under your account's API page.",
+            "json_schema": "{\"type\": \"object\", \"properties\": {\"api_key\": {\"type\": \"string\"}}, \"required\": [\"api_key\"]}",
+            "key": "theporndb",
+            "required": true,
+            "title": "ThePornDB"
+          }
+        ],
+        "plugin_id": "local.theporndb",
+        "presentation": {
+          "description_markdown": "Title, description, date, studio, performers, tags and artwork for studio scenes from ThePornDB. Needs a free API key.",
+          "display_name": "ThePornDB Metadata",
+          "publisher_name": "gamingeek999",
+          "publisher_url": "https://github.com/gamingeek999",
+          "setup_markdown": "Create an API key on theporndb.net under your account's API page and paste it in the settings. Turn it on in the library's movie provider chain, and turn TMDB, TVDB and other general providers off there: if one of them returns anything, Silo ignores this plugin's results.",
+          "source_url": "https://github.com/gamingeek999/silo-plugin-metadata-theporndb",
+          "summary": "Studio scenes from ThePornDB."
+        },
+        "silo_api_version": "v1",
+        "supported_platforms": [
+          {
+            "arch": "amd64",
+            "os": "linux"
+          },
+          {
+            "arch": "arm64",
+            "os": "linux"
+          }
+        ],
+        "version": "0.1.0"
+      },
+      "repo_url": "https://github.com/gamingeek999/silo-plugin-metadata-theporndb",
+      "tag": "v0.1.0"
+    }
+  ]
+}
