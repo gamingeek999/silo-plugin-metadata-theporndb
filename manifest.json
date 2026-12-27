@@ -1,0 +1,59 @@
+{
+  "plugin_id": "local.theporndb",
+  "version": "0.1.0",
+  "checksum": "__CHECKSUM__",
+  "silo_api_version": "v1",
+  "presentation": {
+    "display_name": "ThePornDB Metadata",
+    "summary": "Studio scenes from ThePornDB.",
+    "description_markdown": "Title, description, date, studio, performers, tags and artwork for studio scenes from ThePornDB. Needs a free API key.",
+    "setup_markdown": "Create an API key on theporndb.net under your account's API page and paste it in the settings. Turn it on in the library's movie provider chain, and turn TMDB, TVDB and other general providers off there: if one of them returns anything, Silo ignores this plugin's results.",
+    "source_url": "https://github.com/gamingeek999/silo-plugin-metadata-theporndb",
+    "publisher_name": "gamingeek999",
+    "publisher_url": "https://github.com/gamingeek999"
+  },
+  "supported_platforms": [
+    {
+      "os": "linux",
+      "arch": "amd64"
+    },
+    {
+      "os": "linux",
+      "arch": "arm64"
+    }
+  ],
+  "capabilities": [
+    {
+      "type": "metadata_provider.v1",
+      "id": "theporndb",
+      "display_name": "ThePornDB Metadata",
+      "description": "Title, description, date, studio, performers, tags and artwork for studio scenes from ThePornDB. Needs a free API key.",
+      "metadata": {
+        "default_priority": {
+          "movie": 1
+        },
+        "default_enabled": false
+      }
+    }
+  ],
+  "global_config_schema": [
+    {
+      "key": "theporndb",
+      "title": "ThePornDB",
+      "description": "Create an API key on theporndb.net, under your account's API page.",
+      "json_schema": "{\"type\": \"object\", \"properties\": {\"api_key\": {\"type\": \"string\"}}, \"required\": [\"api_key\"]}",
+      "required": true,
+      "admin_form": {
+        "fields": [
+          {
+            "key": "api_key",
+            "label": "API key",
+            "control": "ADMIN_FORM_CONTROL_PASSWORD",
+            "required": true,
+            "secret": true
+          }
+        ]
+      }
+    }
+  ]
+}
