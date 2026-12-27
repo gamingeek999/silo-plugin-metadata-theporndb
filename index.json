@@ -31,7 +31,7 @@
             "admin_form": {
               "fields": [
                 {
-                  "control": "ADMIN_FORM_CONTROL_PASSWORD",
+                  "control": 3,
                   "key": "api_key",
                   "label": "API key",
                   "required": true,
