@@ -3,12 +3,12 @@
     {
       "binaries": {
         "linux/amd64": {
-          "checksum": "7715d5a4fe58d7c175cdc0dbe766f7404eb8c12ab107fb6016ae9b94cebe3a8d",
-          "url": "https://github.com/gamingeek999/silo-plugin-metadata-theporndb/releases/download/v0.1.0/silo-plugin-metadata-theporndb-linux-amd64"
+          "checksum": "3f22b70bd3642713366702236b4202fe345b3d2763d22c255d9e2b9d6b2c94c7",
+          "url": "https://github.com/gamingeek999/silo-plugin-metadata-theporndb/releases/download/v0.1.1/silo-plugin-metadata-theporndb-linux-amd64"
         },
         "linux/arm64": {
-          "checksum": "437e17dad2b9b6bcc4de0e80fa5dc73d52c11cd0f3e1c8e92b68720be06e15a2",
-          "url": "https://github.com/gamingeek999/silo-plugin-metadata-theporndb/releases/download/v0.1.0/silo-plugin-metadata-theporndb-linux-arm64"
+          "checksum": "3fc0f4a92cf9ed51fa77acd21b58e606bd04bad60244a99096e04f69c4ea4508",
+          "url": "https://github.com/gamingeek999/silo-plugin-metadata-theporndb/releases/download/v0.1.1/silo-plugin-metadata-theporndb-linux-arm64"
         }
       },
       "manifest": {
@@ -67,10 +67,10 @@
             "os": "linux"
           }
         ],
-        "version": "0.1.0"
+        "version": "0.1.1"
       },
       "repo_url": "https://github.com/gamingeek999/silo-plugin-metadata-theporndb",
-      "tag": "v0.1.0"
+      "tag": "v0.1.1"
     }
   ]
 }
