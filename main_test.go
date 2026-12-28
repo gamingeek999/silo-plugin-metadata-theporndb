@@ -11,6 +11,7 @@ import (
 	"github.com/Silo-Server/silo-plugin-sdk/pkg/pluginsdk/manifest"
 	"google.golang.org/protobuf/types/known/structpb"
 
+	"github.com/gamingeek999/silo-plugin-metadata-theporndb/internal/names"
 	"github.com/gamingeek999/silo-plugin-metadata-theporndb/internal/provider"
 )
 
@@ -73,7 +74,28 @@ func Test(t *testing.T) {
 		i.BackdropPath != "https://example.com/i.jpg" || i.People[0].Name != "Jane Sample" || i.People[0].PhotoPath == "" {
 		t.Fatalf("%v %v", i, err)
 	}
-	if _, err := manifest.LoadWithChecksum(manifestJSON, "0.1.0"); err != nil {
+	if _, err := manifest.LoadWithChecksum(manifestJSON, "0.1.1"); err != nil {
 		t.Error(err)
+	}
+}
+
+func TestPickPerformer(t *testing.T) {
+	page := scene{ID: "p", Title: "Beach Day", Duration: 600, Site: &site{Name: "FansDB: Jane_sample (onlyfans)"}}
+	credit := scene{ID: "c", Title: "Beach Day", Duration: 600, Site: &site{Name: "Else"}, Performers: []performer{{Name: "Jane Sample"}}}
+	longer := scene{ID: "l", Title: "Beach Day", Duration: 900, Site: page.Site}
+	stranger := scene{ID: "s", Title: "Beach Day", Site: &site{Name: "FansDB: Someone (onlyfans)"}}
+	n := names.Parse("FansDB- Jane_sample (onlyfans) #01234567-89ab - Beach Day")
+	for want, scenes := range map[string][]scene{
+		"p": {stranger, page},
+		"c": {stranger, credit},
+		"":  {stranger, page, longer}, // which of the two is not known
+	} {
+		got := ""
+		if s := pick(n, scenes); s != nil {
+			got = s.ID
+		}
+		if got != want {
+			t.Errorf("picked %q, want %q", got, want)
+		}
 	}
 }

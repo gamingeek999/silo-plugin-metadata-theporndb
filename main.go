@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"math"
 	"net/http"
 	"net/url"
 	"regexp"
@@ -165,11 +166,25 @@ func (b *backend) search(ctx context.Context, param, text string) ([]scene, erro
 	return r.Data, nil
 }
 
-// from reports whether the scene is by the studio in the file name.
+// A performer's own page is "FansDB: Jane (onlyfans)" or "ManyVids: Jane".
+var ownPage = regexp.MustCompile(`(?i)^(?:fansdb|manyvids|onlyfans|fansly):\s*(.+?)(?:\s*\((?:onlyfans|fansly|manyvids)\))?$`)
+
+// from reports whether the scene is by the studio or performer in the file name.
 func (s *scene) from(source string) bool {
 	want := names.Squash(source)
-	if want == "" || s.Site == nil {
+	if want == "" {
 		return false
+	}
+	for _, p := range s.Performers {
+		if names.Squash(p.Name) == want || p.Parent != nil && names.Squash(p.Parent.Name) == want {
+			return true
+		}
+	}
+	if s.Site == nil {
+		return false
+	}
+	if m := ownPage.FindStringSubmatch(s.Site.Name); m != nil && names.Squash(m[1]) == want {
+		return true
 	}
 	for _, x := range []*site{s.Site, s.Site.Parent, s.Site.Network} {
 		if x != nil && (names.Squash(x.Name) == want || names.Squash(x.Short) == want) {
@@ -202,10 +217,25 @@ func pick(n names.Name, scenes []scene) *scene {
 			return hit
 		}
 	}
+	var best *scene
+	top, tied := 0.0, false
 	for i := range scenes {
-		if s := &scenes[i]; s.from(n.Source) && n.TitleSimilarity(s.Title) >= 0.8 {
-			return s
+		s := &scenes[i]
+		sim := n.TitleSimilarity(s.Title)
+		if sim < 0.8 || !s.from(n.Source) {
+			continue
 		}
+		if best == nil || sim > top {
+			best, top, tied = s, sim, false
+		} else if sim == top && s.ID != best.ID && math.Abs(s.Duration-best.Duration) > 5 {
+			tied = true // two videos of one name
+		}
+	}
+	if tied {
+		return nil
+	}
+	if best != nil {
+		return best
 	}
 	for i := range scenes {
 		if s := &scenes[i]; n.SameTitle(s.Title) {
